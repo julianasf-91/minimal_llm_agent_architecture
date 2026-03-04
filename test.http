@@ -1,0 +1,3 @@
+curl -X POST http://localhost:8080/v1/agent/invoke \
+     -H 'Content-Type: application/json' \
+     -d '{"customer_id":"123","profile":{"name":"Cliente PJ","question":"Quero reduzir custos e melhorar margem. O que fazer?"},"transactions":[{"amount":100,"id":"tx1","type":"in"},{"amount":-50,"id":"tx2","type":"out"}]}'

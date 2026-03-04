@@ -1,0 +1,30 @@
+Quick run:
+
+1) Start Jaeger
+   cd infra-local
+   docker compose up -d
+
+2) Start Agent (Python)
+   cd ../agent-py
+   cp .env.example .env
+   # set OPENAI_API_KEY in .env
+   python -m venv .venv
+   . .venv/bin/activate  # Windows: .venv\Scripts\activate
+   pip install -r requirements.txt
+   uvicorn app:app --host 0.0.0.0 --port 9000
+
+3) Start BFA (Go)
+   cd ../bfa-go
+   go mod tidy
+   BFA_ADDR=:8080 AGENT_URL=http://127.0.0.1:9000/v1/agent/invoke go run ./cmd/api
+
+4) Call BFA
+   curl -X POST http://localhost:8080/v1/agent/invoke \
+     -H 'Content-Type: application/json' \
+     -d '{"customer_id":"123","profile":{"name":"Cliente PJ","question":"Quero reduzir custos e melhorar margem. O que fazer?"},"transactions":[{"amount":100,"id":"tx1","type":"in"},{"amount":-50,"id":"tx2","type":"out"}]}'
+
+5) View traces
+   http://localhost:16686 (Jaeger UI)
+
+6) Metrics
+   Agent: http://localhost:9000/metrics
